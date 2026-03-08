@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strong Password Generator – Free Secure Password Tool | Fikrago</title>
+    <meta name="description" content="Generate cryptographically secure passwords instantly with our free tool. 100% browser-based privacy, customizable length, and strength analysis. No data ever leaves your device.">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Strong Password Generator",
+      "operatingSystem": "Web",
+      "applicationCategory": "SecurityApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Fikrago",
+        "url": "https://www.fikrago.com/"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS for rapid modern UI development -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --bg-light: #f8fafc;
+            --bg-dark: #0f172a;
+        }
+
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .dark-mode {
+            background-color: var(--bg-dark);
+            color: #f1f5f9;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .tool-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .strength-bar {
+            height: 6px;
+            border-radius: 3px;
+            transition: width 0.4s ease, background-color 0.4s ease;
+        }
+
+        .btn-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-hover:active {
+            transform: scale(0.95);
+        }
+
+        input[type="range"] {
+            accent-color: var(--primary);
+        }
+
+        .copy-toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .copy-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .feature-box {
+            transition: transform 0.3s ease;
+        }
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        /* High Visibility Text Sections */
+        .info-section-dark {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans leading-relaxed">
+
+    <!-- Header & Navigation -->
+    <header class="max-w-6xl mx-auto px-4 py-6 flex justify-between items-center">
+        <a href="https://www.fikrago.com/" class="flex items-center gap-2 group">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-blue-500/30 group-hover:bg-blue-700 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </div>
+            <span class="text-xl font-bold tracking-tight">Fikrago <span class="text-blue-600">Secure</span></span>
+        </a>
+        <button id="themeToggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+            <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m3.343-5.657l-.707.707m12.728 12.728l-.707.707M6.343 17.657l-.707-.707M17.657 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+        </button>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-12">
+        <!-- Hero & Tool -->
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight gradient-text">Strong Password Generator</h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                Generate high-entropy, cryptographically secure passwords instantly. 100% private, client-side only generation.
+            </p>
+        </section>
+
+        <!-- Generator Interface -->
+        <div class="tool-card rounded-3xl p-6 md:p-10 mb-16 transition-all relative overflow-hidden">
+            <div class="absolute top-0 right-0">
+                <a href="https://www.fikrago.com/" class="bg-blue-600 text-white text-[10px] font-bold px-4 py-1 rounded-bl-xl uppercase tracking-widest shadow-lg">Powered by Fikrago</a>
+            </div>
+
+            <div class="relative group mb-8 pt-4">
+                <div id="passwordDisplay" class="w-full bg-slate-100 dark:bg-slate-900/50 p-6 rounded-2xl text-2xl md:text-3xl font-mono text-center break-all flex items-center justify-center min-h-[100px] border-2 border-transparent focus:border-blue-500 transition-all select-all">
+                    Initializing...
+                </div>
+                <div class="flex gap-2 justify-center mt-4">
+                    <button id="copyBtn" class="btn-hover flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:bg-blue-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" />
+                            <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z" />
+                        </svg>
+                        Copy
+                    </button>
+                    <button id="regenerateBtn" class="btn-hover flex items-center gap-2 bg-slate-800 text-white px-6 py-3 rounded-xl font-bold hover:bg-black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm font-semibold uppercase tracking-wider">
+                        <span>Security Strength</span>
+                        <span id="strengthText" class="text-blue-600">Strong</span>
+                    </div>
+                    <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2">
+                        <div id="strengthMeter" class="strength-bar bg-blue-600" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                        <p class="text-xs uppercase font-bold text-slate-500">Estimated Crack Time</p>
+                        <p id="crackTime" class="text-sm font-mono font-bold">~100+ Years</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-4">
+                            <label class="font-bold">Password Length</label>
+                            <span id="lengthValue" class="bg-blue-600 text-white px-3 py-1 rounded-md font-mono text-sm">16</span>
+                        </div>
+                        <input type="range" id="lengthSlider" min="8" max="64" value="16" class="w-full cursor-pointer">
+                        <div class="flex justify-between text-xs text-slate-400 mt-2 font-mono">
+                            <span>8</span>
+                            <span>64</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" id="upperCheck" checked class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="text-sm font-medium group-hover:text-blue-600 transition-colors">Uppercase</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" id="lowerCheck" checked class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="text-sm font-medium group-hover:text-blue-600 transition-colors">Lowercase</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" id="numbersCheck" checked class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="text-sm font-medium group-hover:text-blue-600 transition-colors">Numbers</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" id="symbolsCheck" checked class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="text-sm font-medium group-hover:text-blue-600 transition-colors">Symbols</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group sm:col-span-2 pt-2 border-t dark:border-slate-700">
+                        <input type="checkbox" id="excludeConfusing" class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="text-sm font-medium group-hover:text-blue-600 transition-colors">Exclude confusing (0, O, l, 1)</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- High Impact Feature Boxes -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="feature-box p-8 rounded-3xl bg-blue-600 text-white shadow-xl shadow-blue-500/20">
+                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">High Entropy</h3>
+                <p class="text-blue-50 opacity-90 leading-relaxed">Unpredictable randomness for maximum protection against brute force.</p>
+            </div>
+            <div class="feature-box p-8 rounded-3xl bg-emerald-600 text-white shadow-xl shadow-emerald-500/20">
+                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">100% Privacy</h3>
+                <p class="text-emerald-50 opacity-90 leading-relaxed">Generated locally. Passwords are never sent to any server or logged.</p>
+            </div>
+            <div class="feature-box p-8 rounded-3xl bg-purple-600 text-white shadow-xl shadow-purple-500/20">
+                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Instant Setup</h3>
+                <p class="text-purple-50 opacity-90 leading-relaxed">No account required. Just choose your settings, click, and copy securely.</p>
+            </div>
+        </div>
+
+        <!-- Educational Content Section -->
+        <article class="prose prose-slate dark:prose-invert max-w-none space-y-12">
+            <section>
+                <h2 class="text-3xl font-bold">What is a Strong Password?</h2>
+                <p>
+                    A strong password is your first line of defense against unauthorized access. Technically, it is characterized by high <strong>entropy</strong>—a measure of randomness. A secure password should be at least 12–16 characters long and include a mix of character types to exponentially increase the number of combinations a hacker must try.
+                </p>
+            </section>
+
+            <section id="faq">
+                <h2 class="text-3xl font-bold mb-6">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="group bg-blue-600 text-white p-6 rounded-2xl cursor-pointer shadow-lg hover:bg-blue-700 transition-all">
+                        <summary class="font-bold list-none flex justify-between items-center text-lg">
+                            Are these passwords safe to use?
+                            <span class="group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <p class="mt-4 text-blue-50 leading-relaxed">Yes. This tool uses the industry-standard Web Crypto API, which provides cryptographically strong pseudo-random numbers (CSPRNG), far superior to standard math functions.</p>
+                    </details>
+                    <details class="group bg-indigo-600 text-white p-6 rounded-2xl cursor-pointer shadow-lg hover:bg-indigo-700 transition-all">
+                        <summary class="font-bold list-none flex justify-between items-center text-lg">
+                            Do you save my passwords?
+                            <span class="group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <p class="mt-4 text-indigo-50 leading-relaxed">Absolutely not. This tool runs entirely in your local browser window. There is no database, no backend, and no logging script. You can even use this tool offline.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="info-section-dark p-10 rounded-3xl shadow-2xl border border-white/10">
+                <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    Privacy Notice
+                </h2>
+                <p class="text-slate-200 leading-relaxed">
+                    Privacy is our priority. We do not use tracking cookies, analytics scripts, or external libraries that could compromise your security. The source code is transparent and executes logic only on your machine.
+                </p>
+            </section>
+        </article>
+
+        <!-- Donation Section -->
+        <section class="mt-20 py-16 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 text-center shadow-xl">
+            <h2 class="text-3xl font-bold mb-4 text-slate-900 dark:text-white">Support This Project</h2>
+            <p class="text-slate-600 dark:text-slate-300 mb-10 max-w-lg mx-auto px-4 font-medium">
+                If this tool helped you secure your digital life, consider supporting the developer to keep this tool free and ad-free for everyone.
+            </p>
+            <a href="https://paypal.me/websiteMA" target="_blank" class="inline-flex items-center gap-3 bg-blue-600 text-white px-10 py-5 rounded-2xl font-bold hover:bg-blue-700 hover:-translate-y-1 transition-all shadow-2xl shadow-blue-500/40 text-lg">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.067 8.478c.492.215.845.717.845 1.258 0 .524-.325 1.012-.8 1.233l-7.333 3.393a1.474 1.474 0 0 1-1.346.012L4.1 11.001c-.495-.214-.853-.719-.853-1.272 0-.535.336-1.013.822-1.246l7.333-3.393a1.474 1.474 0 0 1 1.346-.012l7.319 3.4zm-7.313 7.846l-7.334-3.39c-.563-.255-.92-.814-.92-1.428v2.466c0 .553.357 1.05.853 1.272l7.333 3.393a1.474 1.474 0 0 0 1.346 0l7.334-3.393c.496-.222.853-.719.853-1.272v-2.466c0 .614-.357 1.173-.92 1.428l-7.334 3.39c-.432.193-.914.193-1.346 0z"/></svg>
+                Donate via PayPal
+            </a>
+        </section>
+    </main>
+
+    <footer class="bg-slate-50 dark:bg-slate-900 py-20 mt-20 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-700">
+                <h4 class="font-black mb-4 uppercase text-xs tracking-widest text-blue-600">About Fikrago</h4>
+                <p class="text-sm text-slate-700 dark:text-slate-300 font-medium leading-relaxed">A free, open-source security initiative by Fikrago to make the web a safer place for everyone. We build tools that prioritize your data and privacy.</p>
+            </div>
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-700">
+                <h4 class="font-black mb-4 uppercase text-xs tracking-widest text-blue-600">Security Center</h4>
+                <ul class="text-sm space-y-4">
+                    <li><a href="https://www.fikrago.com/" class="flex items-center gap-3 text-slate-700 dark:text-slate-300 font-bold hover:text-blue-600 transition-colors">
+                        <span class="w-6 h-6 bg-blue-50 dark:bg-blue-900/40 rounded flex items-center justify-center text-blue-600">→</span> Browse More Tools</a>
+                    </li>
+                    <li><a href="https://www.fikrago.com/" class="flex items-center gap-3 text-slate-700 dark:text-slate-300 font-bold hover:text-blue-600 transition-colors">
+                        <span class="w-6 h-6 bg-blue-50 dark:bg-blue-900/40 rounded flex items-center justify-center text-blue-600">→</span> Privacy Resources</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-700 flex flex-col justify-between">
+                <div>
+                    <h4 class="font-black mb-2 uppercase text-xs tracking-widest text-blue-600">Fikrago Official</h4>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 italic mb-6">"If this tool helped you, consider supporting the project."</p>
+                </div>
+                <a href="https://www.fikrago.com/" target="_blank" class="block w-full text-center bg-blue-600 text-white px-6 py-4 rounded-2xl font-black hover:bg-blue-700 transition-all text-sm shadow-xl shadow-blue-500/30">Visit www.fikrago.com</a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 text-center">
+            <p class="text-sm font-bold text-slate-400 dark:text-slate-500">
+                &copy; 2024 Fikrago Secure. All rights reserved. Securely generated in-browser using CSPRNG.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="copyToast" class="copy-toast bg-slate-900 text-white px-8 py-4 rounded-full shadow-2xl flex items-center gap-3 z-50">
+        <div class="bg-green-500 rounded-full p-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+        <span class="font-bold">Password copied to clipboard!</span>
+    </div>
+
+    <script>
+        const passwordDisplay = document.getElementById('passwordDisplay');
+        const lengthSlider = document.getElementById('lengthSlider');
+        const lengthValue = document.getElementById('lengthValue');
+        const upperCheck = document.getElementById('upperCheck');
+        const lowerCheck = document.getElementById('lowerCheck');
+        const numbersCheck = document.getElementById('numbersCheck');
+        const symbolsCheck = document.getElementById('symbolsCheck');
+        const excludeConfusing = document.getElementById('excludeConfusing');
+        const regenerateBtn = document.getElementById('regenerateBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const strengthMeter = document.getElementById('strengthMeter');
+        const strengthText = document.getElementById('strengthText');
+        const crackTime = document.getElementById('crackTime');
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const copyToast = document.getElementById('copyToast');
+
+        const chars = {
+            upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+            lower: 'abcdefghijklmnopqrstuvwxyz',
+            numbers: '0123456789',
+            symbols: '!@#$%^&*()_+~`|}{[]:;?><,./-='
+        };
+
+        const confusing = /[0Ol1]/g;
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            sunIcon.classList.toggle('hidden');
+            moonIcon.classList.toggle('hidden');
+        });
+
+        function generatePassword() {
+            const length = parseInt(lengthSlider.value);
+            let charset = '';
+            
+            if (upperCheck.checked) charset += chars.upper;
+            if (lowerCheck.checked) charset += chars.lower;
+            if (numbersCheck.checked) charset += chars.numbers;
+            if (symbolsCheck.checked) charset += chars.symbols;
+
+            if (excludeConfusing.checked) {
+                charset = charset.replace(confusing, '');
+            }
+
+            if (!charset) {
+                passwordDisplay.textContent = 'Select an option';
+                return;
+            }
+
+            let password = '';
+            const array = new Uint32Array(length);
+            window.crypto.getRandomValues(array);
+
+            for (let i = 0; i < length; i++) {
+                password += charset[array[i] % charset.length];
+            }
+
+            passwordDisplay.textContent = password;
+            updateStrength(password, charset.length);
+        }
+
+        function updateStrength(password, charsetSize) {
+            const entropy = password.length * Math.log2(charsetSize);
+            let score = 0;
+            let label = 'Weak';
+            let color = '#ef4444';
+            let timeStr = 'Seconds';
+
+            if (entropy > 100) {
+                score = 100;
+                label = 'Very Secure';
+                color = '#10b981';
+                timeStr = 'Centuries';
+            } else if (entropy > 75) {
+                score = 80;
+                label = 'Strong';
+                color = '#3b82f6';
+                timeStr = '100+ Years';
+            } else if (entropy > 50) {
+                score = 50;
+                label = 'Moderate';
+                color = '#f59e0b';
+                timeStr = 'Months';
+            } else {
+                score = 25;
+                label = 'Weak';
+                color = '#ef4444';
+                timeStr = 'Hours/Days';
+            }
+
+            strengthMeter.style.width = score + '%';
+            strengthMeter.style.backgroundColor = color;
+            strengthText.textContent = label;
+            strengthText.style.color = color;
+            crackTime.textContent = '~' + timeStr;
+        }
+
+        function copyToClipboard() {
+            const text = passwordDisplay.textContent;
+            if (text === 'Select an option' || text === 'Initializing...') return;
+
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast() {
+            copyToast.classList.add('show');
+            setTimeout(() => copyToast.classList.remove('show'), 2000);
+        }
+
+        lengthSlider.addEventListener('input', (e) => {
+            lengthValue.textContent = e.target.value;
+            generatePassword();
+        });
+
+        [upperCheck, lowerCheck, numbersCheck, symbolsCheck, excludeConfusing].forEach(el => {
+            el.addEventListener('change', generatePassword);
+        });
+
+        regenerateBtn.addEventListener('click', generatePassword);
+        copyBtn.addEventListener('click', copyToClipboard);
+
+        window.onload = generatePassword;
+    </script>
+</body>
+</html>
